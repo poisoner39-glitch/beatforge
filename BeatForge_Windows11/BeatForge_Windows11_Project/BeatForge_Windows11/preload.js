@@ -1,0 +1,1 @@
+"use strict";\n// Minimal preload; game runs in an isolated renderer.\n
