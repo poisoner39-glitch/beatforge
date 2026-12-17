@@ -1,0 +1,31 @@
+name: Build BeatForge for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: BeatForge_Windows11
+        run: npm install
+
+      - name: Build Windows installer
+        working-directory: BeatForge_Windows11
+        run: npx electron-builder --win nsis
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeatForge-Windows11-Installer
+          path: BeatForge_Windows11/dist/*.exe
